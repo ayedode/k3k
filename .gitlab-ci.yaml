@@ -1,9 +1,0 @@
-image: cargo.ayedo.cloud/library/base
-stages:
-  - build
-  - push
-push-job:
-  stage: push
-  script:
-    - helm package ./chart
-    - helm push *.tgz oci://cargo.ayedo.cloud/helm/k3k
