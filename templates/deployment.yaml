@@ -1,0 +1,104 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "..fullname" . }}
+  labels:
+    {{- include "..labels" . | nindent 4 }}
+spec:
+  {{- if not .Values.autoscaling.enabled }}
+  replicas: {{ .Values.replicaCount }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "..selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "..selectorLabels" . | nindent 8 }}
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      serviceAccountName: {{ include "..serviceAccountName" . }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: {{ .Chart.Name }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args:
+            - server
+            - --egress-selector-mode={{ .Values.k3s.egress_selector_mode | quote }}
+            - --agent-token={{ .Values.k3s.agent_token | default (printf "%s" (.Values.k3s.token)) | quote }}
+            - --data-dir={{ .Values.k3s.data_dir | quote }}
+            - --token={{ .Values.k3s.token | quote }}
+            - --write-kubeconfig={{ .Values.k3s.data_dir }}/{{ .Values.k3s.kubeconfig.filename | quote }}
+            - --write-kubeconfig-mode={{ .Values.k3s.kubeconfig.mode | quote }}
+            - -v={{ .Values.k3s.log_level }}
+            - --cluster-cidr={{ .Values.k3s.cluster_cidr | quote }}
+            - --service-cidr={{ .Values.k3s.service_cidr | quote }}
+            - --service-node-port-range={{ .Values.k3s.service_node_port_range | quote }}
+            - --cluster-dns={{ .Values.k3s.cluster_dns | quote }}
+            - --cluster-domain={{ .Values.k3s.cluster_domain | quote }}
+            {{- if .Values.k3s.debug }}- "--debug"{{ end }}
+            {{ if .Values.k3s.disable.agent }}- --disable-agent{{- end }}
+            {{ if .Values.k3s.disable.helm_controller }}- --disable-helm-controller{{- end }}
+            {{ if .Values.k3s.disable.network_policy }}- --disable-network-policy{{- end }}
+            {{ if .Values.k3s.disable.kube_proxy }}- --disable-kube-proxy{{- end }}
+            {{ if .Values.k3s.disable.flannel }}- --flannel-backend=none{{- end }}
+            {{ if .Values.k3s.disable.traefik }}- --disable=traefik{{- end }}
+            {{ if .Values.k3s.disable.localstorage }}- --disable=localstorage{{- end }}
+            {{ if .Values.k3s.disable.servicelb }}- --disable=servicelb{{- end }}
+            {{ if .Values.loadbalancer.enabled }}
+            - '--tls-san={{ .Values.loadbalancer.ip }}'
+            - '--node-ip={{ .Values.loadbalancer.ip }}'
+            - '--node-external-ip={{ .Values.loadbalancer.ip }}'
+            - '--advertise-address={{ .Values.loadbalancer.ip }}'
+            {{- end }}
+          ports:
+            - name: kube-api
+              containerPort: {{ .Values.service.port }}
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /livez
+              port: kube-api
+              scheme: HTTPS
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: kube-api
+              scheme: HTTPS
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - mountPath: "/var/lib/rancher/k3s"
+              name: {{ include "..fullname" . }}
+              readOnly: true
+      volumes:
+        - name: {{ include "..fullname" . }}-data
+          persistentVolumeClaim:
+            claimName: {{ include "..fullname" . }}-data
+      {{- with .Values.strategy }}
+      strategy:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

@@ -1,0 +1,130 @@
+# Default values for ..
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+replicaCount: 1
+
+image:
+  repository: rancher/k3s
+  pullPolicy: IfNotPresent
+  # Overrides the image tag whose default is the chart appVersion.
+  tag: v1.31.4-k3s1
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  # Specifies whether a service account should be created
+  create: true
+  # Annotations to add to the service account
+  annotations: {}
+  # The name of the service account to use.
+  # If not set and create is true, a name is generated using the fullname template
+  name: ""
+
+podAnnotations: {}
+
+podSecurityContext: {}
+  # fsGroup: 2000
+
+securityContext: {}
+  # capabilities:
+  #   drop:
+  #   - ALL
+  # readOnlyRootFilesystem: true
+  # runAsNonRoot: true
+  # runAsUser: 1000
+
+service:
+  type: ClusterIP
+  port: 6443
+  name: kube-api
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+    # kubernetes.io/ingress.class: nginx
+    # kubernetes.io/tls-acme: "true"
+  hosts:
+    - host: chart-example.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+  #  - secretName: chart-example-tls
+  #    hosts:
+  #      - chart-example.local
+
+loadbalancer:
+  enabled: false
+  className: ""
+  annotations: {}
+    # kubernetes.io/ingress.class: nginx
+    # kubernetes.io/tls-acme: "true"
+  ip: ""
+  port: 6443
+  name: kube-api-lb
+
+strategy:
+  type: Recreate
+
+k3s:
+  agent_token: "secret"
+  cluster_cidr: "10.42.0.0/16"
+  cluster_dns: "10.43.0.10"
+  cluster_domain: "cluster.local"
+  data_dir: /var/lib/rancher/k3s
+  debug: false
+  disable:
+    agent: true
+    flannel: true
+    helm_controller: true
+    network_policy: true
+    traefik: true
+    localstorage: true
+    servicelb: true
+    kube_proxy: true
+    cloud_controller: false
+  egress_selector_mode: "pod"
+  kubeconfig:
+    filename: kubeconfig.yaml
+    mode: "0644"
+  log_level: "0"
+  service_cidr: "10.43.0.0/16"
+  service_node_port_range: "30000-32767"
+  token: "secret"
+
+persistence:
+  enabled: true
+  existingClaim: ""
+  annotations: {}
+  accessMode: ReadWriteOnce
+  size: 10Gi
+  storageClassName: ""
+
+resources: {}
+  # We usually recommend not to specify default resources and to leave this as a conscious
+  # choice for the user. This also increases chances charts run on environments with little
+  # resources, such as Minikube. If you do want to specify resources, uncomment the following
+  # lines, adjust them as necessary, and remove the curly braces after 'resources:'.
+  # limits:
+  #   cpu: 100m
+  #   memory: 128Mi
+  # requests:
+  #   cpu: 100m
+  #   memory: 128Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 100
+  targetCPUUtilizationPercentage: 80
+  # targetMemoryUtilizationPercentage: 80
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}

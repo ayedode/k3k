@@ -1,0 +1,19 @@
+{{- if .Values.loadbalancer.enabled -}}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.loadbalancer.name }}
+  labels:
+    {{- include "..labels" . | nindent 4 }}
+spec:
+  type: LoadBalancer
+  loadBalancerIP: {{ .Values.loadbalancer.ip }}
+  loadBalancerClass: {{ .Values.loadbalancer.className }}
+  ports:
+    - port: {{ .Values.loadbalancer.port }}
+      targetPort: kube-api
+      protocol: TCP
+      name: {{ .Values.loadbalancer.name }}
+  selector:
+    {{- include "..selectorLabels" . | nindent 4 }}
+{{- end }}
