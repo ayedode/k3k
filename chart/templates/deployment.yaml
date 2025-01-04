@@ -27,8 +27,16 @@ spec:
       serviceAccountName: {{ include "..serviceAccountName" . }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      initContainers:
+        - name: pod-data-handler
+          image: cargo.ayedo.cloud/library/base
+          restartPolicy: Always
+          command: ['sh', '-c', 'kubectl events --watch']
+          volumeMounts:
+            - mountPath: "{{ .Values.k3s.data_dir }}"
+              name: {{ include "..fullname" . }}
       containers:
-        - name: {{ .Chart.Name }}
+        - name: controlplane
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
@@ -79,7 +87,7 @@ spec:
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           volumeMounts:
-            - mountPath: "/var/lib/rancher/k3s"
+            - mountPath: "{{ .Values.k3s.data_dir }}"
               name: {{ include "..fullname" . }}
       volumes:
         - name: {{ include "..fullname" . }}
