@@ -84,7 +84,7 @@ spec:
       volumes:
         - name: {{ include "..fullname" . }}
           persistentVolumeClaim:
-            claimName: {{ .Values.persistence.existing_claim | default include "..fullname" . }}
+            claimName: {{ .Values.persistence.existing_claim | default (include "..fullname" .) }}
       {{- with .Values.strategy }}
       strategy:
         {{- toYaml . | nindent 8 }}
