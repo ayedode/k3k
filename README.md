@@ -18,7 +18,7 @@ This is a Helm chart to deploy k3s controlplanes to Kubernetes clusters.
 ## Install
 
 ```
-helm install k3k oci://cargo.ayedo.cloud/helm/k3k
+helm install k3k oci://cargo.ayedo.cloud/library/k3k
 ```
 
 ## Configuration

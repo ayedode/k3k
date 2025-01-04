@@ -80,7 +80,7 @@ spec:
             {{- toYaml .Values.resources | nindent 12 }}
           volumeMounts:
             - mountPath: "/var/lib/rancher/k3s"
-              name: {{ include "..fullname" . }}
+              name: {{ include "..fullname" . }}-data
               readOnly: true
       volumes:
         - name: {{ include "..fullname" . }}-data
