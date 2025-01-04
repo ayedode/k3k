@@ -8,7 +8,9 @@ metadata:
 spec:
   type: LoadBalancer
   loadBalancerIP: {{ .Values.loadbalancer.ip }}
-  loadBalancerClass: {{ .Values.loadbalancer.class_name }}
+  {{- if .Values.loadbalancer.loadbalancer_class }}
+  loadBalancerClass: {{ .Values.loadbalancer.loadbalancer_class }}
+  {{- end }}
   ports:
     - port: {{ .Values.loadbalancer.port }}
       targetPort: kube-api

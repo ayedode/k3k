@@ -15,5 +15,7 @@ spec:
   resources:
     requests:
       storage: {{ .Values.persistence.size | quote }}
+  {{- if .Values.persistence.storage_class }}
   storageClassName: "{{ .Values.persistence.storage_class }}"
+  {{- end }}
 {{- end }}
