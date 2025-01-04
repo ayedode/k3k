@@ -4,7 +4,7 @@ stages:
   - push
 
 variables:
-  AYEDO_CLOUD_OCI_REGISTRY_HELM_REPOSITORY: helm
+  AYEDO_CLOUD_OCI_REGISTRY_HELM_REPOSITORY: library
 
 push-chart:
   stage: push
