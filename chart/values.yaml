@@ -98,11 +98,11 @@ k3s:
 
 persistence:
   enabled: true
-  existingClaim: ""
+  existing_claim: ""
   annotations: {}
-  accessMode: ReadWriteOnce
+  access_mode: ReadWriteOnce
   size: 10Gi
-  storageClassName: ""
+  storage_class: ""
 
 resources: {}
   # We usually recommend not to specify default resources and to leave this as a conscious
