@@ -1,4 +1,4 @@
-image: cargo.ayedo.cloud/library/base
+image: cargo.ayedo.cloud/library/base:c87bdabe
 stages:
   - build
   - push
