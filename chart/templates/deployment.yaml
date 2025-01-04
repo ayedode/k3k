@@ -35,18 +35,18 @@ spec:
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           args:
             - server
-            - --egress-selector-mode={{ .Values.k3s.egress_selector_mode | quote }}
-            - --agent-token={{ .Values.k3s.agent_token | default (printf "%s" (.Values.k3s.token)) | quote }}
-            - --data-dir={{ .Values.k3s.data_dir | quote }}
-            - --token={{ .Values.k3s.token | quote }}
-            - --write-kubeconfig={{ .Values.k3s.data_dir }}/{{ .Values.k3s.kubeconfig.filename | quote }}
-            - --write-kubeconfig-mode={{ .Values.k3s.kubeconfig.mode | quote }}
+            - --egress-selector-mode={{ .Values.k3s.egress_selector_mode }}
+            - --agent-token={{ .Values.k3s.agent_token | default (printf "%s" (.Values.k3s.token)) }}
+            - --data-dir={{ .Values.k3s.data_dir }}
+            - --token={{ .Values.k3s.token }}
+            - --write-kubeconfig={{ .Values.k3s.data_dir }}/{{ .Values.k3s.kubeconfig.filename }}
+            - --write-kubeconfig-mode={{ .Values.k3s.kubeconfig.mode }}
             - -v={{ .Values.k3s.log_level }}
-            - --cluster-cidr={{ .Values.k3s.cluster_cidr | quote }}
-            - --service-cidr={{ .Values.k3s.service_cidr | quote }}
-            - --service-node-port-range={{ .Values.k3s.service_node_port_range | quote }}
-            - --cluster-dns={{ .Values.k3s.cluster_dns | quote }}
-            - --cluster-domain={{ .Values.k3s.cluster_domain | quote }}
+            - --cluster-cidr={{ .Values.k3s.cluster_cidr }}
+            - --service-cidr={{ .Values.k3s.service_cidr }}
+            - --service-node-port-range={{ .Values.k3s.service_node_port_range }}
+            - --cluster-dns={{ .Values.k3s.cluster_dns }}
+            - --cluster-domain={{ .Values.k3s.cluster_domain }}
             {{- if .Values.k3s.debug }}- "--debug"{{ end }}
             {{ if .Values.k3s.disable.agent }}- --disable-agent{{- end }}
             {{ if .Values.k3s.disable.helm_controller }}- --disable-helm-controller{{- end }}

@@ -90,7 +90,7 @@ k3s:
   egress_selector_mode: "pod"
   kubeconfig:
     filename: kubeconfig.yaml
-    mode: "0644"
+    mode: "644"
   log_level: "0"
   service_cidr: "10.43.0.0/16"
   service_node_port_range: "30000-32767"
