@@ -66,16 +66,16 @@ spec:
             - name: kube-api
               containerPort: {{ .Values.service.port }}
               protocol: TCP
-          livenessProbe:
-            httpGet:
-              path: /livez
-              port: kube-api
-              scheme: HTTPS
-          readinessProbe:
-            httpGet:
-              path: /readyz
-              port: kube-api
-              scheme: HTTPS
+          # livenessProbe:
+          #   httpGet:
+          #     path: /livez
+          #     port: kube-api
+          #     scheme: HTTPS
+          # readinessProbe:
+          #   httpGet:
+          #     path: /readyz
+          #     port: kube-api
+          #     scheme: HTTPS
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           volumeMounts:
