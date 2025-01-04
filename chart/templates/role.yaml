@@ -13,14 +13,6 @@ rules:
   verbs:
     - create
 
-  # Allow Dashboard to create 'kubernetes-dashboard-settings' config map.
-- apiGroups:
-    - ""
-  resources:
-    - configmaps
-  verbs:
-    - create
-
   # Allow Dashboard to get, update and delete Dashboard exclusive secrets.
 - apiGroups:
     - ""
@@ -28,11 +20,11 @@ rules:
     - secrets
   resourceNames:
     - {{ include "..fullname" . }}-kubeconfig
-    - {{ include "..fullname" . }}
   verbs:
     - get
     - update
     - delete
+    - patch
 
   # Allow Dashboard to get and update 'kubernetes-dashboard-settings' config map.
 - apiGroups:
