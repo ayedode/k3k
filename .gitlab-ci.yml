@@ -1,9 +1,11 @@
 image: cargo.ayedo.cloud/library/base:c87bdabe
+
 stages:
-  - build
   - push
-push-job:
+
+push-chart:
   stage: push
   script:
     - helm package ./chart
+    - helm registry login ${AYEDO_CLOUD_OCI_REGISTRY} --username ${AYEDO_CLOUD_OCI_REGISTRY_USER} --password ${AYEDO_CLOUD_OCI_REGISTRY_TOKEN}
     - helm push *.tgz oci://cargo.ayedo.cloud/helm/k3k
