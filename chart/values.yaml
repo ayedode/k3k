@@ -43,7 +43,7 @@ service:
 
 ingress:
   enabled: false
-  className: ""
+  class_name: ""
   annotations: {}
     # kubernetes.io/ingress.class: nginx
     # kubernetes.io/tls-acme: "true"
@@ -59,7 +59,7 @@ ingress:
 
 loadbalancer:
   enabled: false
-  className: ""
+  class_name: ""
   annotations: {}
     # kubernetes.io/ingress.class: nginx
     # kubernetes.io/tls-acme: "true"

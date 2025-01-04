@@ -32,7 +32,7 @@ A `loadbalancer.className` can be given if multiple loadbalancers are availanble
 ```
 loadbalancer:
   enabled: true
-  className: ""
+  class_name: ""
   ip: "1.2.3.4"
 
 k3s:
