@@ -29,7 +29,7 @@ spec:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
       initContainers:
         - name: pod-data-handler
-          image: cargo.ayedo.cloud/library/base
+          image: cargo.ayedo.cloud/library/base:c87bdabe
           restartPolicy: Always
           command:
             - 'sh' 
