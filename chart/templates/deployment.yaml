@@ -39,7 +39,7 @@ spec:
           volumeMounts:
             - mountPath: "{{ .Values.k3s.data_dir }}"
               name: {{ include "..fullname" . }}
-      {{-- end }}
+      {{- end }}
       containers:
         - name: controlplane
           securityContext:
