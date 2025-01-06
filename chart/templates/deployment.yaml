@@ -27,6 +27,7 @@ spec:
       serviceAccountName: {{ include "..serviceAccountName" . }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      {{- if .Values.pod_data_handler.enabled }}
       initContainers:
         - name: pod-data-handler
           image: cargo.ayedo.cloud/library/base:c87bdabe
@@ -38,6 +39,7 @@ spec:
           volumeMounts:
             - mountPath: "{{ .Values.k3s.data_dir }}"
               name: {{ include "..fullname" . }}
+      {{-- end }}
       containers:
         - name: controlplane
           securityContext:
