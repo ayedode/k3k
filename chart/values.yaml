@@ -57,6 +57,9 @@ ingress:
   #    hosts:
   #      - chart-example.local
 
+pod_data_handler:
+  enabled: true
+
 loadbalancer:
   enabled: false
   loadbalancer_class: ""
