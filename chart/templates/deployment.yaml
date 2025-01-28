@@ -67,7 +67,7 @@ spec:
             {{ if .Values.k3s.disable.kube_proxy }}- --disable-kube-proxy{{- end }}
             {{ if .Values.k3s.disable.flannel }}- --flannel-backend=none{{- end }}
             {{ if .Values.k3s.disable.traefik }}- --disable=traefik{{- end }}
-            {{ if .Values.k3s.disable.localstorage }}- --disable=localstorage{{- end }}
+            {{ if .Values.k3s.disable.localstorage }}- --disable=local-storage{{- end }}
             {{ if .Values.k3s.disable.servicelb }}- --disable=servicelb{{- end }}
             {{ if .Values.loadbalancer.enabled }}
             - '--tls-san={{ .Values.loadbalancer.ip }}'
